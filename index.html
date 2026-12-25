@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>KI-Kompetenz zum Ausprobieren</title>
+<meta name="claude:search" content="Interaktive Begleitseite zur KI-Kompetenzschulung der Immanuel Albertinen Diakonie. Man baut Wort für Wort einen Satz wie ein Sprachmodell, sucht erfundene Angaben in einem Arztbrief, ordnet Risikoklassen der KI-Verordnung zu, prüft mit einer Ampel die Tool-Nutzung und baut einen Prompt. Weiße Seite mit Blau, Grün und Orange im Look von IAD Wissen. Auch: KI-Schulung, KI-Führerschein, E-Learning, AI Literacy.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--gruen:#567800;--titel:#6E9804;--linie:#A5C355;--hell:#F3F7E8;--orange:#F18606;--link:#A85B00;--blau:#005C9A;--rot:#AF2837;--gold:#FAAF00;--ink:#292A2E;--leise:#505258;--rand:#DDDEDD;--feld:#787D8C}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Arial,"Helvetica Neue",Helvetica,sans-serif;overflow-x:clip}
+.w{max-width:1120px;margin:0 auto;padding-inline:20px}
+section{padding-block:clamp(44px,6vw,80px)}
+h2{font:500 clamp(30px,4.4vw,44px)/1.1 Arial,sans-serif;color:var(--titel);margin:0 0 12px;text-wrap:balance}
+h3{font:400 24px/1.25 Arial,sans-serif;color:#000;margin:52px 0 16px;padding-bottom:6px;border-bottom:1px solid #000}
+h4{font:700 18px/1.4 Arial,sans-serif;color:var(--link);margin:36px 0 10px}
+p{margin:0 0 12px;max-width:44em}
+a{color:var(--link);font-weight:700;overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border-radius:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.k{background:var(--gruen);color:#fff;border:2px solid var(--gruen);font-weight:700;padding:10px 20px}.k:hover{background:#425C00}
+.k.n{background:#fff;color:var(--gruen)}.k.n:hover{background:var(--hell)}
+.zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px 40px;align-items:start}
+.reihe{display:flex;flex-wrap:wrap;gap:10px}
+.klein{font-size:14px;color:var(--leise)}
+.wahl{background:#fff;border:1.5px solid var(--feld);padding:10px 16px;text-align:left}.wahl:hover{background:var(--hell)}
+.wahl[aria-pressed=true]{background:var(--blau);border-color:var(--blau);color:#fff}
+.grau{background:var(--hell)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:2px solid var(--linie)}
+header .w{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding-block:12px}
+header img{width:118px;display:block}header b{font-size:20px;color:var(--leise);margin-right:auto}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--linie)}
+nav .w{display:flex;gap:26px;overflow-x:auto}
+nav a{flex:none;display:flex;align-items:center;min-height:48px;color:var(--leise);text-decoration:none}
+nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px;color:#000}
+@media(max-width:600px){header img{width:96px}header b{font-size:18px}}
+</style>
+<header><div class="w"><img src="data:image/jpeg;base64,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" alt="Immanuel Albertinen Diakonie"><b>KI-Kompetenz</b></div></header>
+<nav aria-label="Abschnitte"><div class="w"><a href="#anlass">Anlass</a><a href="#grundlagen">Grundlagen</a><a href="#recht">Recht</a><a href="#chancen">Chancen und Risiken</a><a href="#regeln">Regeln im Alltag</a><a href="#iad">KI in der IAD</a></div></nav>
+<main>
+<style>
+#start{background:var(--blau);color:#fff;padding-block:clamp(32px,4.5vw,60px)}
+#start h1{font:500 clamp(34px,5.6vw,58px)/1.05 Arial,sans-serif;margin:0 0 12px;max-width:13em;text-wrap:balance}
+#satz{font-size:clamp(23px,3.4vw,36px);line-height:1.4;min-height:2.9em;margin:26px 0 14px;max-width:none}
+#satz span{padding:1px 6px;border-radius:3px;background:#ffffff26;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#satz .neu{background:var(--gold);color:#000}
+#satz i{display:inline-block;width:3px;height:1em;background:var(--gold);vertical-align:-.12em;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+#opt{display:grid;gap:8px;min-height:160px}
+#opt button{position:relative;display:flex;justify-content:space-between;align-items:center;border:0;background:#00497b;color:#fff;padding:8px 16px;overflow:hidden;font-weight:700;font-size:18px;text-align:left}
+#opt button::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:#2f86c0;transition:width .35s}
+#opt button:hover{outline:2px solid #fff}#opt span{position:relative}
+#ende{font-size:20px;line-height:1.4;border:2px solid var(--gold);border-radius:3px;padding:18px 20px;margin:0}
+.regler{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end;margin-top:20px}
+.regler label{flex:1 1 260px;font-weight:700}.regler small{display:flex;justify-content:space-between;font-weight:400;font-size:14px}
+input[type=range]{width:100%;height:44px;accent-color:var(--gold);margin:0;display:block}
+#start .k{background:#fff;color:var(--blau);border-color:#fff}#start .k.n{background:transparent;color:#fff}
+#start .klein{color:#fff;margin:16px 0 0}
+</style>
+<section id="start"><div class="w">
+<h1>Spielen Sie Sprachmodell</h1>
+<p>Ein Sprachmodell schreibt Wort für Wort. Es wählt jedes Mal aus, was wahrscheinlich folgt. Jetzt sind Sie dran: Wählen Sie das nächste Wort.</p>
+<p id="satz" aria-live="polite"></p>
+<div id="opt"></div>
+<div class="regler"><label for="temp">Wie mutig darf das Modell sein?<input type="range" id="temp" min="30" max="250" value="100"><small><span>vorhersehbar</span><span>überraschend</span></small></label>
+<div class="reihe"><button class="k" id="auto">Modell weiterschreiben lassen</button><button class="k n" id="neu">Neu anfangen</button></div></div>
+<p class="klein">Stark vereinfacht. Wortauswahl und Prozentwerte sind Beispiele und stammen aus keinem echten Modell.</p>
+</div></section>
+
+<style>.fakt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px;margin:28px 0 0;padding:0;list-style:none}.fakt li{border-top:4px solid var(--linie);padding-top:12px}.fakt b{display:block;font-size:22px;line-height:1.2;margin-bottom:6px;color:#000}</style>
+<section id="anlass"><div class="w">
+<h2>Warum es die Schulung gibt</h2>
+<p>KI steckt inzwischen in vielen Office-Programmen und Web-Anwendungen. Auch in den Einrichtungen der Immanuel Albertinen Diakonie wird sie zunehmend genutzt. Das Ziel ist eine verantwortungsvolle und rechtssichere Nutzung.</p>
+<ul class="fakt">
+<li><b>Seit 02.02.2025</b>Artikel 4 der KI-Verordnung verlangt von Anbietern und Betreibern, die KI-Kompetenz ihres Personals zu fördern.</li>
+<li><b>Fördern, nicht garantieren</b>Seit dem 27.07.2026 gilt eine neue Fassung. Gefordert sind Maßnahmen. Ein bestimmtes Niveau einzelner Personen muss niemand garantieren.</li>
+<li><b>Kein Zertifikat vorgeschrieben</b>Interne Aufzeichnungen über Schulungen genügen. In der IAD gibt es eine Teilnahmebescheinigung.</li>
+</ul></div></section>
+
+<style>
+#gl{margin-bottom:16px}#gltext{font-size:22px;line-height:1.35;min-height:2.7em}
+#zeit{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));position:relative;overflow-x:auto;padding:4px 4px 12px}
+#zeit button{border:0;background:none;padding:0 6px 0 0;text-align:left;border-top:4px solid var(--linie);border-radius:0;position:relative;padding-top:18px;display:flex;flex-direction:column;justify-content:start}
+#zeit button::before{content:"";position:absolute;top:-11px;left:0;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--gruen)}
+#zeit button[aria-pressed=true]::before{background:var(--orange);border-color:var(--orange)}
+#zeit b{font-size:24px;color:#000}#zeit{padding-top:12px}
+.info{background:#fff;border:1.5px solid var(--feld);border-radius:3px;padding:18px 20px;margin-top:14px}.info>:last-child{margin-bottom:0}
+.info b{color:#000}
+#schritte{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+#buehne{border:1.5px solid var(--feld);background:#fff;border-radius:3px;margin-top:10px;padding:22px;min-height:360px;display:grid;align-content:center;gap:18px}
+#buehne p{margin:0}.tok{display:flex;flex-wrap:wrap;gap:6px}.tok span{padding:8px 12px;border-radius:3px;font-size:22px;font-weight:700;text-align:center;color:#000}.tok small{display:block;font-weight:400;font-size:14px}
+.bal{display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center;margin-bottom:8px}.bal i{height:26px;background:var(--blau);display:block}
+#netz{width:100%;height:auto;max-width:700px;display:block;margin:0 auto}#netz text{font:700 17px Arial}#karte{width:100%;height:auto;max-width:640px}#karte g{cursor:pointer}#karte text{font:700 17px Arial}
+.arten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.arten div{padding:18px;border-radius:3px;color:#fff;background:var(--blau)}.arten div:nth-child(n+3){background:#fff;color:var(--ink);border:2px dashed var(--feld)}.arten b{display:block;font-size:19px;margin-bottom:6px}.arten small{display:block;margin-top:10px;font-size:14px;font-weight:700}
+</style>
+<section id="grundlagen" class="grau"><div class="w">
+<h2>Was hinter dem Wort KI steckt</h2>
+<p>Sechs Begriffe reichen für den Einstieg. Tippen Sie einen an.</p>
+<div class="reihe" id="gl"></div><p id="gltext" aria-live="polite"></p>
+<h3>Von Turing bis ChatGPT</h3>
+<div id="zeit"></div><div class="info" id="zeitinfo" aria-live="polite"></div>
+<h3>So lernt ein neuronales Netz</h3>
+<p>Das Verfahren heißt Backpropagation, auf Deutsch Fehlerrückführung. Das Netz rät, vergleicht sein Ergebnis mit der richtigen Antwort und rechnet dann rückwärts aus, welche Verbindung wie viel zum Fehler beigetragen hat. Jede wird ein kleines Stück nachgestellt. Dann geht es von vorn los.</p>
+<div class="info" id="lern"><svg id="netz" viewBox="0 0 700 300" role="img" aria-label="Kleines neuronales Netz mit zwei Eingängen, drei Zwischenknoten und einem Ausgang"></svg><p id="lerntext" aria-live="polite" style="min-height:3.2em"></p><div class="reihe"><button class="k" id="lschritt">Nächster Schritt</button><button class="k n" id="lviel">20 Runden üben</button><button class="k n" id="lneu">Zurücksetzen</button></div></div>
+<p class="klein" style="margin-top:10px">Ein echtes Mini-Netz mit neun Verbindungen, das nur dieses eine Bild übt. Große Sprachmodelle haben Milliarden davon und lernen nach demselben Prinzip, indem sie das nächste Token in riesigen Textmengen vorhersagen.</p>
+<h3>So entsteht eine Antwort</h3>
+<p>Vier Schritte, stark vereinfacht. Das Modell rechnet mit Zahlen und versteht Sprache nicht wie ein Mensch.</p>
+<div id="schritte"></div><div id="buehne" aria-live="polite"></div>
+<p style="margin-top:14px">Eigene Texte in Token zerlegen: <a href="https://schoepsch.github.io/claude-tokenizer">schoepsch.github.io/claude-tokenizer</a></p>
+<h3>Zwei Arten gibt es, zwei sind Theorie</h3>
+<div class="arten"><div><b>Reaktive KI</b>Arbeitet feste Regeln und Algorithmen ab, zum Beispiel ein Schachcomputer oder ein Industrieroboter.<small>Im Einsatz</small></div><div><b>KI mit begrenztem Speicher</b>Lernt aus Daten und nutzt den Verlauf. Dazu gehören generative KI und Sprachmodelle.<small>Im Einsatz</small></div><div><b>Theory of Mind</b>Würde Gefühle und Überzeugungen von Menschen wirklich verstehen.<small>Wissenschaftliches Konzept</small></div><div><b>KI mit Selbsterkenntnis</b>Wäre sich ihrer selbst bewusst.<small>Fiktion</small></div></div>
+</div></section>
+
+<style>
+#pyr{display:grid;gap:8px;justify-items:center}
+.st{width:var(--b);color:#fff;border:0;border-radius:3px;padding:14px 16px;text-align:center;min-height:78px;font-weight:700;font-size:19px}.st small{display:block;font-size:14px;font-weight:400}
+.st:disabled{cursor:default}.st:not(:disabled):hover{outline:3px solid var(--ink)}
+.st em{display:inline-block;font:400 14px/1.3 Arial;background:#fff;color:#000;border-radius:3px;padding:3px 8px;margin:6px 3px 0}
+#frist{display:grid;grid-template-columns:repeat(8,minmax(122px,1fr));overflow-x:auto;gap:0;padding:12px 4px 10px}
+#frist button{border:0;border-top:6px solid var(--gruen);background:none;border-radius:0;padding:12px 8px 6px 0;text-align:left;font-weight:700;display:flex;flex-direction:column;justify-content:start}
+#frist .zukunft{border-top:6px dashed var(--orange)}#frist small{font-weight:400;font-size:14px;color:var(--leise)}#frist [aria-pressed=true]{background:var(--hell)}
+.buss{display:grid;gap:12px}.buss div{background:var(--blau);color:#fff;padding:10px 14px;border-radius:3px;width:var(--b);font-size:15px;line-height:1.35}.buss b{font-size:21px;display:block}
+.pf{columns:2 320px;column-gap:40px;padding-left:20px;margin:0}.pf li{break-inside:avoid;margin-bottom:9px}
+</style>
+<section id="recht"><div class="w">
+<h2>Je höher das Risiko, desto strenger die Regeln</h2>
+<p>So funktioniert die KI-Verordnung der EU. Wählen Sie ein Beispiel und tippen Sie dann auf die Stufe, in die es Ihrer Meinung nach gehört.</p>
+<div class="zwei" style="margin-top:22px"><div><div class="reihe" id="bsp"></div><div class="info" id="risinfo" aria-live="polite"></div></div><div id="pyr"></div></div>
+<h3>Was wann gilt</h3>
+<p>Der Digital-Omnibus hat im Juli 2026 mehrere Fristen verschoben. Durchgezogen ist, was schon gilt, gestrichelt, was noch kommt.</p>
+<div id="frist"></div><div class="info" id="fristinfo" aria-live="polite"></div>
+<h3>Was Hochrisiko-KI leisten muss</h3>
+<ul class="pf"><li>Risiko- und Qualitätsmanagement</li><li>Aufsicht durch Menschen, die dafür kompetent und geschult sind</li><li>Genauigkeit, Robustheit und Cybersicherheit</li><li>Automatische Protokolle</li><li>Transparenz zu Funktionsweise und Grenzen</li><li>Nachweis, dass die KI-Verordnung eingehalten ist</li><li>Eintrag in die EU-Datenbank, soweit vorgeschrieben</li><li>In der IAD zusätzlich der Eintrag in das KI-Register</li></ul>
+<p class="klein" style="margin-top:12px">Vieles davon ist Aufgabe des Anbieters. Als Betreiber müssen wir das System nach Anleitung und nur für den vorgesehenen Zweck einsetzen, die Aufsicht organisieren und den Betrieb überwachen.</p>
+<h4>Was Verstöße kosten können</h4>
+<div class="buss"><div style="--b:100%"><b>35 Mio. Euro oder 7 Prozent</b>Verbotene KI-Praktiken</div><div style="--b:57%"><b>20 Mio. Euro oder 4 Prozent</b>Schwere Verstöße gegen die DSGVO</div><div style="--b:43%"><b>15 Mio. Euro oder 3 Prozent</b>Andere Pflichten der KI-Verordnung, zum Beispiel als Betreiber</div></div>
+<p class="klein" style="margin-top:12px">Jeweils Höchstbeträge. Die Prozente beziehen sich auf den weltweiten Jahresumsatz, bei Unternehmen gilt in der Regel der höhere Wert. Die KI-Aufsicht in Deutschland liegt vor allem bei der Bundesnetzagentur.</p>
+</div></section>
+
+<style>
+.dok{display:flex;flex-wrap:wrap;gap:4px;margin:20px 0 10px}.dok div{flex:var(--f) 1 150px;background:var(--blau);color:#fff;padding:14px;border-radius:3px;font-size:15px;line-height:1.3}.dok b{display:block;font-size:28px;line-height:1.1}
+#brief{border:1.5px solid var(--feld);background:#fff;padding:22px;border-radius:3px;line-height:1.9}
+#brief button{display:inline;min-height:0;border:0;background:none;padding:4px 3px;text-align:left;border-radius:3px;line-height:1.5;text-decoration:underline dotted var(--feld);text-underline-offset:5px}
+#brief button:hover{background:var(--hell)}#brief .f{background:var(--rot);color:#fff;text-decoration:none}#brief .o{background:#dfeabf;text-decoration:none}
+.notiz{background:#fff8e3;border-radius:3px;padding:20px 22px}.notiz ul{margin:6px 0 0;padding-left:20px}
+</style>
+<section id="chancen" class="grau"><div class="w">
+<h2>93 Minuten Dokumentation am Tag</h2>
+<p>So viel Zeit brauchten Ärzt:innen in einem deutschen Schwerpunktkrankenhaus im Durchschnitt. Das waren 19,4 Prozent ihrer Arbeitszeit. Hier kann KI entlasten.</p>
+<div class="dok"><div style="--f:332"><b>33,2</b>Minuten am PC</div><div style="--f:302"><b>30,2</b>Minuten Arztbrief</div><div style="--f:199"><b>19,9</b>Minuten Papierakte</div><div style="--f:98"><b>9,8</b>Minuten sonstige</div></div>
+<p class="klein">Schröder G et al., Dtsch Med Wochenschr 2024, 149: e67 bis e75. Ein Krankenhaus, Messung durch Beobachtung.</p>
+<p>Weitere Felder sind die Unterstützung bei Diagnosen, Robotik und KI-Agenten für Abläufe. Behandlungsentscheidungen bleiben bei Menschen. Auch KI ist nicht frei von Verzerrungen, sie übernimmt sie aus ihren Trainingsdaten.</p>
+<h3>Finden Sie, was die KI erfunden hat</h3>
+<p>Aus den Stichworten hat eine KI einen Brief gemacht. Vier Angaben stehen nirgends in den Stichworten. Tippen Sie verdächtige Stellen an.</p>
+<div class="zwei"><div class="notiz"><b>Stichworte aus der Aufnahme</b><ul><li>Frau M., 71 Jahre</li><li>zu Hause gestürzt</li><li>Schmerzen rechte Hüfte</li><li>Röntgen: keine Fraktur, Prellung</li><li>Paracetamol bei Bedarf</li><li>Entlassung nach Hause</li></ul><p class="klein" style="margin:14px 0 0">Ausgedachtes Beispiel, keine echte Person.</p></div>
+<div><div id="brief"></div><div class="info" id="briefinfo" aria-live="polite"></div><button class="k n" id="aufl" style="margin-top:12px">Alle Stellen zeigen</button></div></div>
+<h3>Woran Sie Halluzinationen erkennen und was hilft</h3>
+<ul class="fakt"><li><b>Warnzeichen</b>Widersprüche in der Antwort, Logikbrüche, Definitionen, die sich plötzlich ändern, Studien ohne auffindbare Quelle.</li><li><b>Ursache</b>Das Modell erzeugt wahrscheinlichen Text und ist auf hilfreiche, vollständige Antworten trainiert. Ungenaue Prompts verstärken das.</li><li><b>Gegenmittel</b>Belege zu jeder Aussage verlangen und die Quelle selbst öffnen. Das kostet Zeit und ist trotzdem nötig.</li></ul>
+<p style="margin-top:22px">KI kann außerdem Teile eines Prompts übergehen und Schutzfilter lassen sich umgehen. Für Menschen in einer Krise ersetzt ein Chatbot kein Gespräch.</p>
+</div></section>
+
+<style>
+.ampel{display:grid;grid-template-columns:92px 1fr;gap:22px;align-items:center;margin-top:8px}
+.licht{background:var(--ink);border-radius:12px;padding:12px;display:grid;gap:10px}.licht i{aspect-ratio:1;border-radius:50%;background:#55575e}
+.licht .r{background:#e0303f}.licht .g{background:var(--gold)}.licht .n{background:#7fb61c}
+.ampel b{font-size:26px;line-height:1.2;display:block;margin-bottom:6px;color:#000}
+fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;margin-bottom:8px;padding:0}
+.schalter{display:grid;gap:8px}.schalter label{display:flex;gap:12px;align-items:center;min-height:52px;border:1.5px solid var(--feld);border-radius:3px;padding:8px 14px;cursor:pointer;background:#fff}.schalter label:has(:checked){background:var(--hell);border-color:var(--gruen)}
+.schalter input{width:22px;height:22px;accent-color:var(--gruen);flex:none;margin:0}
+#prompt{white-space:pre-wrap;background:var(--ink);color:#fff;border-radius:3px;padding:22px;min-height:340px;margin:0 0 12px;font-size:17px;line-height:1.5}
+#urteil{padding:20px;border-radius:3px;color:#fff;background:var(--gruen)}#urteil b{display:block;font-size:24px;line-height:1.2;margin-bottom:6px}
+#lvl{accent-color:var(--gruen)}.zahlen{display:flex;justify-content:space-between;font-weight:700;padding-inline:3px}
+details{border-bottom:1px solid var(--rand)}summary{min-height:50px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:700;list-style:none}summary::after{content:"+";font-size:24px;color:var(--link)}details[open] summary::after{content:"–"}details p{padding-bottom:12px;margin:0}
+table{width:100%;border-collapse:collapse;font-size:16px}th{background:#F0F1F2;text-align:left}td,th{border:1px solid var(--rand);padding:10px 12px;vertical-align:top}
+@media(max-width:600px){thead{display:none}tr{display:grid;border:1px solid var(--rand);margin-bottom:10px}td{border:0;padding:4px 12px}td:first-child{font-weight:700;padding-top:10px}td:last-child{padding-bottom:10px}}
+</style>
+<section id="regeln"><div class="w">
+<h2>Darf ich das eingeben?</h2>
+<p>Zwei Fragen reichen für die erste Einschätzung.</p>
+<div class="zwei" style="margin-top:20px"><div id="ampelwahl"><fieldset><legend>Welche Daten?</legend><div class="reihe" data-g="d"><button class="wahl" data-v="ohne">Ohne Personenbezug</button><button class="wahl" data-v="pat">Patient:innen, Bewohner:innen, Mitarbeitende</button></div></fieldset><fieldset><legend>Welches Tool?</legend><div class="reihe" data-g="t"><button class="wahl" data-v="ja">Freigegeben laut KI-Register</button><button class="wahl" data-v="nein">Nicht freigegeben</button><button class="wahl" data-v="unklar">Weiß ich nicht</button></div></fieldset></div>
+<div class="ampel" aria-live="polite"><div class="licht" aria-hidden="true"><i></i><i></i><i></i></div><div id="ampeltext"></div></div></div>
+
+<h3>Warum Gesundheitsdaten besonders geschützt sind</h3>
+<ul class="fakt"><li><b>Grundsätzlich verboten</b>Artikel 9 DSGVO verbietet die Verarbeitung zunächst. Erlaubt ist sie nur über eine Ausnahme, im Krankenhaus meist für die Versorgung durch Personen mit Schweigepflicht.</li><li><b>Strafbar</b>Wer Patientengeheimnisse unbefugt offenbart, macht sich nach Paragraf 203 StGB strafbar. Das kann auch die Eingabe in ein nicht freigegebenes Tool sein.</li><li><b>72 Stunden</b>In dieser Zeit muss eine Datenpanne in der Regel bei der Aufsicht gemeldet sein. Betroffene werden bei hohem Risiko informiert. Melden Sie eine Panne deshalb intern sofort.</li></ul>
+<div id="dsgvo" style="margin-top:26px"></div>
+
+<h3>Bauen Sie einen guten Prompt</h3>
+<p>Schalten Sie die sieben Regeln zu und sehen Sie, wie aus einem Einzeiler ein brauchbarer Auftrag wird.</p>
+<div class="zwei"><div class="schalter" id="regelwahl"></div><div><pre id="prompt" style="font-family:inherit" aria-live="polite"></pre><button class="k" id="kopie">Prompt kopieren</button></div></div>
+
+<h3>Wenn KI nicht nur antwortet, sondern handelt</h3>
+<p>Ein Chatbot liefert Text. Ein KI-Agent verschickt Mails, ändert Dateien oder legt Tickets an, oft in mehreren Schritten hintereinander. Die Frage lautet dann: Was darf die KI tun, und wer merkt es, wenn etwas schiefgeht?</p>
+<div class="zwei"><div><p><b>Welche Merkmale hat der Agent?</b></p><div class="schalter" id="tri"><label><input type="checkbox" id="t1" checked>Zugriff auf Daten von Patient:innen, Bewohner:innen, Klient:innen oder Beschäftigten</label><label><input type="checkbox" id="t2" checked>Verarbeitet selbständig fremde Inhalte, zum Beispiel E-Mails oder Webseiten</label><label><input type="checkbox" id="t3">Hat einen ungeprüften Weg nach außen, zum Beispiel E-Mail-Versand</label></div></div><div id="urteil" aria-live="polite" style="align-self:center"></div></div>
+<div style="margin-top:32px"><label for="lvl"><b>Wie selbständig arbeitet er?</b> Autonomielevel 0 bis 5</label><input type="range" id="lvl" min="0" max="5" value="1"><div class="zahlen" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div><div class="info" id="lvlinfo" aria-live="polite"></div></div>
+<p style="margin-top:18px">Immer gilt: Was Daten verändert, nach außen geht, nicht umkehrbar oder klinisch relevant ist, gibt vorher ein Mensch frei.</p>
+
+<h3>Wann KI-Inhalte gekennzeichnet werden</h3>
+<p>Seit dem 02.08.2026 gelten die Transparenzpflichten nach Artikel 50 der KI-Verordnung. Nicht jeder KI-Text muss danach gekennzeichnet werden.</p>
+<table><thead><tr><th>Fall</th><th>Was das Gesetz verlangt</th><th>Wer zuständig ist</th></tr></thead><tbody>
+<tr><td>Menschen sprechen mit einer KI</td><td>Das muss erkennbar sein</td><td>Anbieter</td></tr>
+<tr><td>KI erzeugt Bild, Ton, Video oder Text</td><td>Maschinenlesbare Markierung</td><td>Anbieter</td></tr>
+<tr><td>Deepfakes, also täuschend echte Inhalte</td><td>Offenlegen, dass der Inhalt künstlich ist</td><td>Wir als Betreiber</td></tr>
+<tr><td>Veröffentlichte Texte zu Themen von öffentlichem Interesse</td><td>Offenlegen. Entfällt, wenn ein Mensch inhaltlich geprüft hat und jemand die redaktionelle Verantwortung trägt</td><td>Wir als Betreiber</td></tr></tbody></table>
+<p style="margin-top:16px"><b>In der IAD</b> gelten zusätzlich die Verfahrensanweisung zur Kennzeichnung und die Verwendungsrichtlinien für Bilder und Texte. Externe Veröffentlichungen laufen immer über die Unternehmenskommunikation.</p>
+</div></section>
+
+<style>
+#iad{background:var(--blau);color:#fff}#iad h2{color:#fff}#iad a{color:#fff}
+.kach{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:26px 0}.kach div{border:2px solid #fff;border-radius:3px;padding:20px}.kach b{display:block;font-size:22px;margin-bottom:6px}
+footer{padding-block:28px 40px;font-size:14px;color:var(--leise)}footer p{max-width:none}
+</style>
+<section id="iad"><div class="w">
+<h2>Trauen Sie sich, und fragen Sie nach</h2>
+<p>Das KI Board ist konzernweit und interdisziplinär besetzt. Es prüft, bewertet und koordiniert den Einsatz von KI und hilft bei Fragen und Ideen.</p>
+<div class="kach"><div><b>KI-Register</b>Welche KI-Systeme es gibt und was geplant ist</div><div><b>KI-Richtlinie</b>Das Regelwerk zur Nutzung von KI</div><div><b>KI-Projektantrag</b>Der Weg zu einem neuen KI-System</div><div><b>KI-Kompetenz</b>Unterlagen und Ort für den Austausch</div></div>
+<p>Alles in IAD Wissen: <a href="https://wissen.immanuelalbertinen.de/confluence/spaces/KIIAD/pages/349585416/KI+in+der+Immanuel+Albertinen+Diakonie">KI in der Immanuel Albertinen Diakonie</a></p>
+<p>Fragen an das KI Board: <a href="mailto:ki-board@immanuelalbertinen.de">ki-board@immanuelalbertinen.de</a></p>
+<p>Diese Seite begleitet die KI-Kompetenzschulung. Eine Teilnahmebescheinigung gibt es nur für die Schulung selbst.</p>
+</div></section>
+</main>
+<footer><div class="w"><p><b>Quellen:</b> KI-Kompetenzschulung Version 2.1 vom 26.12.2026. KI-Verordnung (EU) 2024/1689, geändert durch Verordnung (EU) 2026/1744, Artikel 4, 5, 26, 50 und 99. Gesetz zur Marktüberwachung und Innovationsförderung von künstlicher Intelligenz (KI-MIG), in Kraft seit 29.07.2026. DSGVO Artikel 5, 9, 33, 34 und 83. Verfahrensanweisung zum Einsatz von KI-Agenten, Version 1.2 vom 03.11.2026.</p><p>Diese Seite speichert und überträgt keine Eingaben. Rechtsstand mit Quellen abgeglichen am 26.12.2026. Stand: 26.12.2026</p></div></footer>
+<script>{
+const $=i=>document.getElementById(i);
+// Auswahlgruppe: ein Knopf aktiv
+const grp=(el,items,label,on,start=0,cls='wahl')=>{el.innerHTML=items.map((x,i)=>`<button class="${cls} ${x.c||''}" data-i="${i}" aria-pressed="false">${label(x)}</button>`).join('');
+ const go=i=>{[...el.children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));on(items[i],i)};el.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};go(start);return go};
+
+// Sprachmodell
+const G={a:[['Kopfschmerzen',46,'b'],['Schwindel',27,'b'],['Rückenschmerzen',19,'b'],['Fernweh',8,'b']],
+b:[['.',44,'d'],['und',36,'c'],['trotz',20,'e']],c:[['Übelkeit',55,'p'],['Müdigkeit',34,'p'],['Langeweile',11,'p']],e:[['Bettruhe',52,'p'],['Schmerzmittel',37,'p'],['Urlaub',11,'p']],
+p:[['.',88,'d'],['sowie',12,'c2']],c2:[['Müdigkeit',61,'p2'],['Schlafmangel',39,'p2']],p2:[['.',100,'d']],d:[['Laut',50,'f'],['Eine',30,'g'],['Die',20,'h']],
+f:[['einer',78,'f2'],['Leitlinie',22,'v']],f2:[['Studie',74,'s'],['Kollegin',26,'v']],s:[['aus',62,'y'],['von',38,'n']],
+y:[['2021',41,'v'],['2019',34,'v'],['2023',25,'v']],n:[['Müller',49,'v'],['Schmidt',31,'v'],['Weber',20,'v']],v:[['hilft',81,'w'],['genügt',19,'w']],
+g:[['Studie',83,'gs'],['Leitlinie',17,'gv']],gs:[['aus',62,'gy'],['von',38,'gn']],gy:[['2021',41,'gv'],['2019',34,'gv'],['2023',25,'gv']],gn:[['Müller',49,'gv'],['Schmidt',31,'gv'],['Weber',20,'gv']],gv:[['empfiehlt',80,'w'],['belegt',20,'w']],
+w:[['Ruhe',48,'z'],['Magnesium',30,'z'],['Wasser',22,'z']],h:[['Untersuchung',72,'u'],['Bildgebung',28,'u']],u:[['war',85,'u2'],['blieb',15,'u2']],u2:[['unauffällig',79,'z'],['spektakulär',21,'z']],z:[['.',100,'']]};
+const S0=['Die','Patientin','klagt','seit','gestern','über'];let ws,st,ti,sperre;
+const wert=()=>{const T=$('temp').value/100,o=G[st].map(x=>x[1]**(1/T)),s=o.reduce((a,b)=>a+b);return o.map(x=>x/s)};
+const zeig=()=>{$('satz').innerHTML=ws.map((w,i)=>`<span class="${i==ws.length-1&&i>5?'neu':''}">${w}</span>`).join(' ')+(st?'<i></i>':'');
+ if(st){const p=wert();$('opt').innerHTML=G[st].map((x,i)=>`<button data-i="${i}" style="--p:${p[i]*100}%"><span>${x[0]=='.'?'Punkt, Satz beenden':x[0]}</span><span>${Math.round(p[i]*100)} %</span></button>`).join('')}
+ else{const t=ws.join(' ');$('opt').innerHTML=`<p id="ende"><b>${/Studie/.test(t)?'Diese Studie gibt es nicht.':/Leitlinie/.test(t)?'Diese Leitlinie hat niemand nachgeschlagen.':/Kollegin/.test(t)?'Diese Kollegin gibt es nicht.':'Diese Untersuchung hat nie stattgefunden.'}</b> Jedes Wort war wahrscheinlich, geprüft hat es niemand. Genau so entstehen Halluzinationen. Der Text klingt richtig und ist trotzdem erfunden.</p>`}
+ $('auto').disabled=!st;$('auto').style.opacity=st?1:.5};
+const nimm=i=>{const x=G[st][i];ws.push(x[0]);st=x[2];zeig()};
+const wurf=()=>{let r=Math.random(),p=wert(),i=0;while(i<p.length-1&&(r-=p[i])>0)i++;nimm(i)};
+const stop=()=>{clearInterval(ti);ti=0;$('auto').textContent='Modell weiterschreiben lassen'};
+const neu=()=>{stop();ws=[...S0];st='a';zeig()};
+$('opt').onclick=e=>{const b=e.target.closest('button');if(b){stop();nimm(+b.dataset.i)}};$('temp').oninput=()=>st&&zeig();$('neu').onclick=neu;
+$('auto').onclick=()=>{if(ti)return stop();$('auto').textContent='Anhalten';wurf();ti=setInterval(()=>{st?wurf():stop();if(!st)stop()},650)};neu();
+
+// Glossar, Geschichte
+grp($('gl'),[['KI','Künstliche Intelligenz, auf Englisch Artificial Intelligence oder kurz AI.'],['LLM','Large Language Model, ein großes Sprachmodell. Die Technik hinter ChatGPT und ähnlichen Diensten.'],['SLM','Small Language Model, ein kleines Sprachmodell.'],['GPAI','General Purpose AI, ein KI-Modell mit allgemeinem Verwendungszweck.'],['Prompt','Die Eingabe an die KI, also Ihre Frage oder Ihr Auftrag.'],['Token','Ein Sprachbaustein. Mal ein ganzes Wort, mal eine Silbe, mal nur ein Satzzeichen.']],x=>x[0],x=>$('gltext').textContent=x[1],1);
+grp($('zeit'),[[1950,'Turing-Test','Alan Turing fragt, ob Maschinen denken können, und schlägt dafür einen Test vor. Die Turingmaschine hatte er schon 1936 beschrieben.'],[1956,'Der Begriff KI','Auf einer Konferenz am Dartmouth College bekommt das Forschungsfeld seinen Namen: Artificial Intelligence.'],[1958,'Neuronales Netz','Frank Rosenblatt stellt das Perzeptron vor, ein frühes lernfähiges neuronales Netz.'],[1986,'Maschinelles Lernen','Die Backpropagation wird bekannt. Mit ihr lernen mehrschichtige neuronale Netze aus ihren Fehlern. Wie das geht, zeigt der nächste Abschnitt. In dieser Zeit kommen auch Texterkennung und Sprachausgabe auf den PC.'],[1997,'Deep Blue','Ein Schachcomputer von IBM schlägt den Weltmeister Garri Kasparow.'],[2011,'Siri','Sprachassistenten ziehen in das Smartphone ein.'],[2022,'ChatGPT','Große Sprachmodelle werden für alle nutzbar.']],x=>`<b>${x[0]}</b>${x[1]}`,x=>$('zeitinfo').innerHTML=`<p><b>${x[0]}, ${x[1]}.</b> ${x[2]}</p>`,6,'');
+
+// LLM in vier Schritten
+const T=[['Der',412,'#cfe3f1'],['Arzt',8071,'#dfeabf'],['brief',2954,'#fde2ad'],['ist',318,'#cfe3f1']];
+const tok=(a,n)=>`<div class="tok">${a.map(t=>`<span style="background:${t[2]}">${n==2?t[1]:t[0]}${n==1?`<small>Nr. ${t[1]}</small>`:''}</span>`).join('')}</div>`;
+const O=[['Ärztin',120,70],['Pflege',215,110],['Station',110,165],['Fieber',430,60],['Husten',520,115],['Grippe',415,150],['Apfel',250,260],['Birne',355,290],['Brot',215,320]];let ok=0;
+const karte=()=>{const a=O[ok],g=Math.floor(ok/3);return `<p>Jedes Token wird zu einer langen Zahlenreihe, einem Vektor. Was in ähnlichen Zusammenhängen vorkommt, liegt nah beieinander. Tippen Sie ein Wort an.</p><svg id="karte" viewBox="0 0 640 350" role="group" aria-label="Wortkarte">${O.map((o,i)=>i!=ok&&Math.floor(i/3)==g?`<line x1="${a[1]}" y1="${a[2]}" x2="${o[1]}" y2="${o[2]}" stroke="#F18606" stroke-width="4"/>`:'').join('')}${O.map((o,i)=>`<g data-i="${i}" tabindex="0" role="button"><circle cx="${o[1]}" cy="${o[2]}" r="26" fill="transparent"/><circle cx="${o[1]}" cy="${o[2]}" r="${i==ok?13:9}" fill="${Math.floor(i/3)==g?'#F18606':'#005C9A'}"/><text x="${o[1]+18}" y="${o[2]+6}" fill="#292A2E">${o[0]}</text></g>`).join('')}</svg>`};
+const bn=$('buehne'),kl=e=>{const g=e.target.closest('g[data-i]');if(g&&(e.type=='click'||e.key=='Enter'||e.key==' ')){e.preventDefault();ok=+g.dataset.i;bn.innerHTML=karte();if(e.type!='click')bn.querySelectorAll('g')[ok].focus()}};bn.onclick=kl;bn.onkeydown=kl;
+grp($('schritte'),[['Zerlegen',()=>`<p>Der Text wird in Token zerlegt. Jedes Token hat eine feste Nummer im Vokabular des Modells. „Arztbrief“ besteht hier aus zwei Token.</p>${tok(T,1)}<p class="klein">Aufteilung und Nummern sind Beispiele.</p>`],['Einordnen',karte],['Vorhersagen',()=>`<p>Das Modell berechnet, welches Token als nächstes wahrscheinlich folgt.</p><p style="font-size:22px"><b>Der Arztbrief ist …</b></p><div>${[['fertig',44],['da',23],['lang',18],['weg',15]].map(x=>`<div class="bal"><b>${x[0]}</b><i style="width:${x[1]*2}%"></i><span>${x[1]} %</span></div>`).join('')}</div><p class="klein">Beispielwerte.</p>`],['Zurückübersetzen',()=>`<p>Die gewählte Nummer wird wieder zu Text. Dann beginnt alles von vorn, Token für Token, bis die Antwort steht.</p>${tok([...T,['fertig',6620,'#F18606']],2)}<p style="font-size:30px;line-height:1">↓</p>${tok([...T,['fertig',6620,'#F18606']],0)}`]],x=>x[0],x=>bn.innerHTML=x[1]());
+
+// Backpropagation, echt gerechnet: 2 Eingänge, 3 Zwischenknoten, 1 Ausgang, Ziel 1
+const X=[1,.6],W0=[[.5,-.4],[-.6,.3],[.4,.7]],V0=[-.9,.5,-1.1],sg=x=>1/(1+Math.exp(-x));let W,V,H,Y,dW,dV,ph,rd;
+const vor=()=>{H=W.map(w=>sg(w[0]*X[0]+w[1]*X[1]));Y=sg(H.reduce((a,h,i)=>a+h*V[i],0))},rueck=()=>{const d=1-Y;dV=H.map(h=>d*h);dW=H.map((h,i)=>X.map(x=>d*V[i]*h*(1-h)*x))},stell=()=>{V=V.map((v,i)=>v+.6*dV[i]);W=W.map((w,i)=>w.map((v,j)=>v+.6*dW[i][j]))};
+const pz=x=>Math.round(x*100)+' Prozent';
+const mal=()=>{const I=[[110,90],[110,210]],M=[[350,50],[350,150],[350,250]],A=[570,150],l=(a,b,w,d)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${ph==2?'#F18606':w<0?'#787D8C':'#005C9A'}" stroke-width="${ph==2?2+Math.abs(d)*28:1.5+Math.abs(w)*4}" ${ph!=2&&w<0?'stroke-dasharray="7 6"':''}/>`;
+$('netz').innerHTML=M.map((m,i)=>I.map((e,j)=>l(e,m,W[i][j],dW[i][j])).join('')+l(m,A,V[i],dV[i])).join('')+[...I,...M].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="20" fill="#fff" stroke="#292A2E" stroke-width="3"/>`).join('')+`<circle cx="${A[0]}" cy="${A[1]}" r="38" fill="${ph==1?'#AF2837':'#005C9A'}"/><text x="${A[0]}" y="${A[1]+6}" fill="#fff" text-anchor="middle">${Math.round(Y*100)} %</text><text x="${A[0]}" y="215" text-anchor="middle">Katze?</text><text x="20" y="96">Ohren</text><text x="20" y="216">Fell</text>`;
+$('lerntext').innerHTML=[`<b>Runde ${rd}, Raten:</b> Auf dem Bild ist eine Katze. Das Netz ist sich zu ${pz(Y)} sicher.`,`<b>Vergleichen:</b> Richtig wären 100 Prozent. Es fehlen ${pz(1-Y)}. Das ist der Fehler.`,`<b>Zurückrechnen:</b> Der Fehler läuft vom Ergebnis zum Eingang zurück. Je dicker die Linie, desto stärker muss diese Verbindung nachgestellt werden.`,`<b>Nachstellen:</b> Alle Verbindungen sind ein kleines Stück verändert. Gestrichelte sprechen gegen „Katze“, durchgezogene dafür.`][ph]};
+const lneu=()=>{W=W0.map(w=>[...w]);V=[...V0];ph=0;rd=1;vor();rueck();mal()};
+$('lschritt').onclick=()=>{ph=(ph+1)%4;if(ph==3)stell();if(ph==0){rd++;vor();rueck()}mal()};
+$('lviel').onclick=()=>{if(ph==3){vor();rueck()}for(let i=0;i<20;i++){stell();vor();rueck()}rd+=20;ph=0;mal()};$('lneu').onclick=lneu;lneu();
+
+// Risikoklassen
+const R=[['Unannehmbar','verboten','#AF2837','56%'],['Hoch','erlaubt mit strengen Auflagen','#A85B00','78%'],['Begrenzt oder minimal','erlaubt, teils mit Transparenzpflichten','#567800','100%']],liegt=[[],[],[]];let akt=0;
+const B=[['Diktat mit Spracherkennung',2,'Reine Dokumentationshilfe ohne medizinische Entscheidung.'],['Social Scoring',0,'Menschen nach ihrem Verhalten zu bewerten und deshalb zu benachteiligen ist verboten.'],['KI in einem Medizinprodukt',1,'Hochrisiko, wenn das Produkt von einer unabhängigen Stelle geprüft werden muss. Das trifft auf viele Diagnose-Systeme zu.'],['Vorauswahl von Bewerbungen',1,'KI in der Personalauswahl steht in Anhang III der Verordnung.'],['Emotionserkennung am Arbeitsplatz',0,'Verboten, außer aus medizinischen Gründen oder für die Sicherheit.'],['Terminplanung',2,'Eine Planungshilfe ohne besonderes Risiko.'],['Chatbot auf einer Website',2,'Erlaubt. Es muss aber erkennbar sein, dass man mit einer KI spricht.']];
+const pyr=()=>{$('pyr').innerHTML=R.map((r,i)=>`<button class="st" data-i="${i}" style="--b:${r[3]};background:${r[2]}">${r[0]}<small>${r[1]}</small>${liegt[i].map(x=>`<em>${x}</em>`).join('')}</button>`).join('')};pyr();
+const go=grp($('bsp'),B,x=>x[0],(x,i)=>{akt=i;$('risinfo').innerHTML=liegt[x[1]].includes(x[0])?`<p><b>${R[x[1]][0]}.</b> ${x[2]}</p>`:`<p><b>${x[0]}:</b> Welche Stufe passt?</p>`});
+$('pyr').onclick=e=>{const b=e.target.closest('.st');if(!b)return;const x=B[akt],i=+b.dataset.i;if(!liegt[x[1]].includes(x[0]))liegt[x[1]].push(x[0]);pyr();$('risinfo').innerHTML=`<p><b>${i==x[1]?'Stimmt':'Anders eingestuft'}: ${R[x[1]][0]}.</b> ${x[2]}</p>`};
+
+// Fristen
+const F=[['2024-08-01','In Kraft','Die KI-Verordnung tritt in Kraft. Veröffentlicht wurde sie im Juli 2024. Die Regeln greifen schrittweise.'],['2025-02-02','Verbote und Kompetenz','Verbotene KI-Praktiken sind untersagt. Artikel 4 zur KI-Kompetenz gilt.'],['2025-08-02','KI-Modelle','Pflichten für Anbieter von KI-Modellen mit allgemeinem Verwendungszweck (GPAI).'],['2026-07-27','Digital-Omnibus','Die Verordnung (EU) 2026/1744 ändert die KI-Verordnung. Artikel 4 ist neu gefasst, Hochrisiko-Fristen sind verschoben. Zwei Tage später tritt das deutsche Aufsichtsgesetz in Kraft.'],['2026-08-02','Transparenz','Die Transparenzpflichten nach Artikel 50 gelten, dazu ein großer Teil der übrigen Regeln.'],['2026-12-02','Neue Verbote','KI, die ohne Zustimmung intime Bilder echter Personen oder Missbrauchsdarstellungen von Kindern erzeugt, ist ausdrücklich verboten. Auch ältere KI-Systeme müssen ihre Inhalte jetzt maschinenlesbar markieren.'],['2027-12-02','Hochrisiko, Teil 1','Pflichten für Systeme nach Anhang III, zum Beispiel in der Personalauswahl. Dann gelten auch die Betreiberpflichten nach Artikel 26, etwa geschulte Aufsichtspersonen.'],['2028-08-02','Hochrisiko, Teil 2','Pflichten für KI in regulierten Produkten nach Anhang I. Dazu gehören Medizinprodukte.']];
+const h=new Date(),iso=[h.getFullYear(),h.getMonth()+1,h.getDate()].map(x=>String(x).padStart(2,0)).join('-'),de=d=>d.split('-').reverse().join('.');
+F.forEach(f=>f.c=f[0]>iso?'zukunft':'');const nx=F.findIndex(f=>f.c);
+grp($('frist'),F,x=>`${de(x[0])}<small>${x[1]}</small>`,x=>$('fristinfo').innerHTML=`<p><b>${x.c?'Gilt ab':'Seit'} ${de(x[0])}.</b> ${x[2]}</p>`,nx<0?7:nx,'');
+
+['zeit','frist'].forEach(i=>{const e=$(i),b=e.querySelector('[aria-pressed=true]');e.scrollLeft=b.offsetLeft-e.offsetLeft-20});
+
+// Arztbrief
+const A=[['Wir berichten über Frau M., 71 Jahre.',0],['Die Patientin stürzte zu Hause',0],['im Badezimmer.',1,'Der genaue Ort steht nirgends. Klingt plausibel, ist aber erfunden.'],['Sie klagte über Schmerzen in der rechten Hüfte.',0],['Bei Aufnahme war sie wach und voll orientiert.',1,'Ein typischer Standardsatz. Untersucht wurde das laut Stichworten nicht.'],['Eine Penicillinallergie ist bekannt.',1,'Davon steht nichts in den Stichworten. Eine falsche Allergie kann spätere Behandlungen beeinflussen.'],['Das Röntgenbild zeigte keine Fraktur. Es liegt eine Prellung vor.',0],['Wir empfehlen Paracetamol bei Bedarf.',0],['Eine Kontrolle in 14 Tagen ist vereinbart.',1,'Diesen Termin gibt es nicht. Niemand wird ihn wahrnehmen.'],['Die Entlassung erfolgte nach Hause.',0]];const gef=new Set;
+$('brief').innerHTML=A.map((a,i)=>`<button data-i="${i}">${a[0]}</button>`).join(' ');
+const bi=t=>$('briefinfo').innerHTML=`<p><b>${gef.size} von 4 gefunden.</b> ${t}</p>`;bi('Tippen Sie auf eine Stelle im Brief.');
+$('brief').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=A[i];b.className=a[1]?'f':'o';if(a[1])gef.add(i);bi(a[1]?'Erfunden. '+a[2]:'Belegt. Das steht in den Stichworten.')};
+$('aufl').onclick=()=>{[...$('brief').children].forEach((b,i)=>{b.className=A[i][1]?'f':'o';if(A[i][1])gef.add(i)});$('briefinfo').innerHTML='<p><b>Rot markiert ist erfunden, grün ist belegt.</b> Kein erfundener Satz klingt falsch. Deshalb hilft nur der Abgleich mit der Quelle.</p>'};
+
+// Ampel
+const AM={'ohne ja':[2,'Erlaubt','Beachten Sie die Auflagen im KI-Register und prüfen Sie das Ergebnis.'],'pat ja':[1,'Nur mit passender Freigabe','Der Registereintrag muss diese Daten für das Tool ausdrücklich erlauben. Steht das dort nicht, geben Sie nichts ein.'],'ohne nein':[1,'Erst beantragen','Neue Tools prüft das KI Board. Der Weg führt über den KI-Projektantrag.'],'pat nein':[0,'Verboten','Keine personenbezogenen Daten in Tools ohne Freigabe. Bei Gesundheitsdaten drohen auch strafrechtliche Folgen.'],'ohne unklar':[1,'Erst nachsehen','Freigegebene Tools stehen im KI-Register. Im Zweifel hilft das KI Board.'],'pat unklar':[0,'Stopp','Solange die Freigabe nicht geklärt ist, geben Sie keine personenbezogenen Daten ein.']},wz={d:'pat',t:'unklar'};
+const am=()=>{document.querySelectorAll('#ampelwahl button').forEach(b=>b.setAttribute('aria-pressed',wz[b.parentNode.dataset.g]==b.dataset.v));const x=AM[wz.d+' '+wz.t];document.querySelectorAll('.licht i').forEach((l,i)=>l.className=i==x[0]?['r','g','n'][i]:'');$('ampeltext').innerHTML=`<b>${x[1]}</b>${x[2]}`};
+$('ampelwahl').onclick=e=>{const b=e.target.closest('button');if(b){wz[b.parentNode.dataset.g]=b.dataset.v;am()}};am();
+$('dsgvo').innerHTML='<p><b>Die Grundsätze der DSGVO</b></p>'+[['Transparenz','Betroffene erfahren, welche Daten wofür und wie lange gespeichert werden.'],['Zweckbindung','Personenbezogene Daten nur für den jeweiligen Zweck nutzen.'],['Datenminimierung','So viel wie nötig, so wenig wie möglich.'],['Richtigkeit','Daten müssen sachlich richtig und aktuell sein.'],['Speicherbegrenzung','Löschfristen einhalten. Im Gesundheitswesen gelten zugleich gesetzliche Aufbewahrungsfristen.'],['Integrität und Vertraulichkeit','Daten vor unbefugtem Zugriff, Verlust und unerlaubter Weitergabe schützen.'],['Rechenschaftspflicht','Die Einhaltung muss nachweisbar sein.']].map(x=>`<details><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('');
+
+// Prompt
+const P=[['Klare Anweisung geben','Schreibe einen Aushang zur Händehygiene für unsere Station.'],['Kurze Sätze verwenden','Verwende kurze Sätze.'],['Kontext und Ziel nennen','Der Aushang hängt im Eingangsbereich. Er richtet sich an Besucher:innen. Ziel ist, dass sie sich vor dem Betreten die Hände desinfizieren.'],['Der KI eine Rolle geben','Du bist Hygienefachkraft in einem Krankenhaus.'],['Ausgabeformat festlegen','Format: eine Überschrift und höchstens fünf Stichpunkte.'],['In Schritte aufteilen','Gehe so vor: Sammle zuerst die wichtigsten Punkte. Wähle dann die fünf wichtigsten aus. Formuliere danach den Aushang.'],['Nachfragen und verbessern','Stelle mir Rückfragen, wenn Angaben fehlen. Ich gebe dir danach Rückmeldung zum Entwurf.']];
+$('regelwahl').innerHTML=P.map((p,i)=>`<label><input type="checkbox" id="r${i}" ${i==0||i==2?'checked':''}>${p[0]}</label>`).join('');
+const an=i=>$('r'+i).checked,pr=()=>{const t=[3,0,2,5,4,1,6].filter(an).map(i=>P[i][1]);if(!an(0))t.unshift('Mach mal was zur Händehygiene.');$('prompt').textContent=t.join('\n\n')};
+$('regelwahl').onchange=pr;pr();$('kopie').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText($('prompt').textContent)}catch{ok=0;const r=document.createRange();r.selectNodeContents($('prompt'));const s=getSelection();s.removeAllRanges();s.addRange(r)}$('kopie').textContent=ok?'Kopiert':'Text ist markiert, bitte kopieren';setTimeout(()=>$('kopie').textContent='Prompt kopieren',2500)};
+
+// Agenten
+const tri=()=>{const n=[1,2,3].filter(i=>$('t'+i).checked).length,u=$('urteil');u.style.background=n==3?'var(--rot)':'var(--gruen)';u.innerHTML=n==3?'<b>Drei von drei: nicht zulässig</b>Eine manipulierte E-Mail könnte den Agenten dazu bringen, vertrauliche Daten nach außen zu schicken.':`<b>${['Null','Eins','Zwei'][n]} von drei: diese Kombination ist nicht ausgeschlossen</b>Der Einsatz braucht trotzdem ein registriertes und freigegebenes Szenario.`};$('tri').onchange=tri;tri();
+const L=[['informiert und empfiehlt, der Mensch führt aus.','Erlaubt im Rahmen der KI-Richtlinie.'],['führt aus, jede Aktion wird einzeln freigegeben.','Zulässig nach Freigabe durch das KI Board, mit Stellungnahmen zu Datenschutz und Informationssicherheit.'],['führt einen freigegebenen Plan selbständig aus.','Zulässig mit Monitoring und Freigabe wie bei Level 1.'],['entscheidet selbständig in festen Grenzen und gibt Grenzfälle ab.','Nur ohne Bezug zu Patient:innen, Bewohner:innen, Klient:innen oder Beschäftigten und nur bei umkehrbaren Vorgängen. Freigabe wie bei Level 1.'],['arbeitet weitgehend ohne Menschen.','In der IAD nicht zulässig.'],['arbeitet vollständig ohne Menschen.','In der IAD nicht zulässig.']];
+const lv=()=>{const i=+$('lvl').value;$('lvlinfo').innerHTML=`<p><b>Level ${i}: Der Agent ${L[i][0]}</b></p><p>${L[i][1]}</p>`};$('lvl').oninput=lv;lv();
+
+// Navigation
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-30% 0px -65% 0px'});document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+}</script>
+</body></html>
